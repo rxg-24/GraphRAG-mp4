@@ -1,0 +1,74 @@
+{
+ "processed": 356,
+ "calls": 308,
+ "tokens": {
+  "input": 1774138,
+  "cached": 1654576,
+  "created": 118638,
+  "output": 73221
+ },
+ "relations": {
+  "MENTIONS_PERSON": 201,
+  "BUILT_BY": 39,
+  "WRITTEN_BY": 29,
+  "HONORS": 41,
+  "LIVED_IN": 15,
+  "BURIES": 42,
+  "RELIC_OF": 1,
+  "DAMAGED_IN": 9,
+  "REBUILT_AFTER": 8,
+  "RELATED_TO_EVENT": 1,
+  "PARTICIPATED_IN": 24,
+  "HAS_DISPUTE": 17
+ },
+ "total": 427,
+ "people": 225,
+ "events": [
+  "병자호란",
+  "임진왜란",
+  "정유재란"
+ ],
+ "persons": 368,
+ "he": 18,
+ "pe": 24,
+ "disputes": 17,
+ "sources": {
+  "rule": 50,
+  "rule+llm": 71,
+  "llm": 306
+ },
+ "pending": 74,
+ "comparison": {
+  "21명 규칙만": 43,
+  "21명 일치": 66,
+  "외부 LLM만": 302,
+  "21명 관계 충돌": 15,
+  "21명 역할 차이": 12
+ },
+ "must": 50,
+ "miss": [],
+ "incorrect": [],
+ "unlabeled": [
+  [
+   "육의당",
+   "MENTIONS_PERSON",
+   "최진립"
+  ]
+ ],
+ "gold": {
+  "n": 31,
+  "positive": 17,
+  "negative": 14,
+  "confusion": {
+   "TP": 17,
+   "FP": 0,
+   "FN": 0,
+   "TN": 14
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0
+ },
+ "kind_source_errors": []
+}
