@@ -15,6 +15,7 @@ from extract_rule import load_heritage
 EXPECTED_WAR = {"최진립전적및유품", "경주 최진립 신도비", "경주 최진립 정려비",
                 "용산서원", "손종로정충비각", "경주단고사강당"}
 EXPECTED_ANSWER = {"최진립": {"육의당", "충의당"}, "손종로": set()}
+# 억부(손종로의 노비)도 병자호란 인물이지만 별칭표 21명 밖이라 rule 결과에는 없음 → 여기서는 확인하지 않음
 
 
 def main(json_path):

@@ -19,6 +19,7 @@ rule 결과 + LLM 결과 합치기 → 적재용 파일 하나
                                     (연호 단독·다른 유산 이름 등, rule_v2_제외로그.csv)이면
                                     넣지 않고 검토 파일로 보낸다. 사람이 보고 정한다.
                                     넣기로 정한 쌍은 병합_넣을쌍.csv에 적고 다시 돌리면 들어간다.
+     - relation 충돌인데 LLM이 맞는 쌍(예: 천관사지 김유신 BUILT_BY)도 병합_넣을쌍.csv에 적으면 LLM 판단을 쓴다.
   2. 21명 밖 인물은 rule이 찾지 않으므로 LLM 결과를 그대로 쓴다(source = llm).
   3. LLM의 근거 문장(evidence)은 원문과 대조한다(팀 스타터와 같은 방식: 공백만 빼고 글자 그대로).
      - 통과                          → 그대로
@@ -239,10 +240,14 @@ def merge(rule_rows, llm, excluded, forced, review):
             if l["role"] != r["role"]:
                 review.append(make_review(r, r, l, "role 다름", "rule 남김",
                                           "relation은 같고 role 이름만 다름"))
+        elif key in forced:
+            row = dict(l)                                 # 사람이 LLM 쪽으로 정한 쌍
+            review.append(make_review(r, r, l, "넣을쌍으로 LLM 채택", "LLM 남김",
+                                      f"{FORCE_FILE}에 있어서 LLM 판단을 씀"))
         else:
             row["source"] = "rule"
             review.append(make_review(r, r, l, "relation 충돌", "rule 남김",
-                                      "21명은 rule 기준. LLM 판단이 맞는지 확인"))
+                                      "21명은 rule 기준. LLM이 맞으면 병합_넣을쌍.csv에 적고 다시 실행"))
         merged.append(row)
 
     for key, l in llm.items():                            # ② LLM에만 있는 행
@@ -268,7 +273,8 @@ def merge(rule_rows, llm, excluded, forced, review):
 # 7. 실행
 # ─────────────────────────────────────────────
 def main(json_path, rule_path, llm_path):
-    contents = {h["id"]: h["name"] + " " + h["content"] for h in load_heritage(json_path)}
+    # 근거는 설명문(content)에서만 찾는다. 유산 이름은 넣지 않음(팀 스타터 4-2와 같게, 12/16 윤지님 지적)
+    contents = {h["id"]: h["content"] for h in load_heritage(json_path)}
     alias = build_alias_map()
     rule_rows = read_rows(rule_path)
     llm_rows = read_rows(llm_path)

@@ -1,5 +1,6 @@
 // Q01. 병자호란과 관련된 인물은 누구이고, 그 인물과 관련된 다른 유산은?
-// 기대 답: 최진립 → 육의당, 충의당 / 손종로 → 추가 없음 (Q01_정답.csv)
+// 기대 답: 최진립 → 육의당, 충의당 / 손종로 → 없음 / 억부 → 없음 (Q01_정답.csv)
+// 빈 목록도 답이다(병자호란 인물이지만 다른 유산이 없음). WHERE h IS NOT NULL을 넣으면 손종로·억부가 빠지므로 넣지 않는다.
 //
 // 스키마 (오준서 1차 적재, 12/16 확인 — 방향 있음)
 //   유산 → 인물: (h:MP:Heritage)-[:BURIES|LIVED_IN|BUILT_BY|HONORS|WRITTEN_BY|RELIC_OF|MENTIONS_PERSON]->(p:MP:Person)
