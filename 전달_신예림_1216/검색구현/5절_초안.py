@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 스타터 노트북 5-2, 5-3 칸에 붙여 넣을 초안 (12/16 신예림)
-# ※ 아직 Neo4j에서 돌려 보지 않았습니다. README의 '돌려 볼 순서'대로 확인한 뒤 씁니다.
+# ※ 12/16 준서님이 현재 그래프에서 예문 3개 확인, graph_schema()와 다른 4곳 반영. 10문항 실행은 아직.
 # ※ 관계·속성 이름은 준서님이 알려 준 스키마 기준입니다. print(graph_schema()) 결과와 다르면 그쪽에 맞춥니다.
 
 
@@ -13,7 +13,7 @@ EXPAND_CYPHER = """
 MATCH (h:MP:Heritage) WHERE h.id IN $ids
 OPTIONAL MATCH (h)-[r]->(n:MP)
 WITH h, collect(DISTINCT type(r) + coalesce('(' + r.role + ')', '') + ' → '
-                + coalesce(n.name, n.summary, n.key, '')) AS one
+                + coalesce(n.name, n.topic + ':' + n.kind, n.key, '')) AS one
 OPTIONAL MATCH (h)-[:BURIES|HONORS|BUILT_BY|WRITTEN_BY|RELIC_OF|LIVED_IN|MENTIONS_PERSON]->(p:MP:Person)
                <-[r2]-(h2:MP:Heritage)
 WHERE h2 <> h
@@ -31,20 +31,22 @@ RETURN h.id AS id, h.name AS heritage,
 # 스키마(라벨·관계 이름)는 노트북이 그래프에서 읽어 준다. 여기에는 '값의 뜻'과 '고르는 규칙'만 적는다.
 SCHEMA_NOTES = """
 - 유산 이름(Heritage.name)은 원본 명칭 그대로라 '경주 첨성대'처럼 앞에 '경주 '가 붙은 것이 많다. 이름으로 찾을 때는 CONTAINS를 쓴다.
+- 불교 유산은 Heritage.buddhist = true로 표시돼 있다(분류 칸만으로 고르지 않는다). 석굴 안에 본존불이 있는 석굴암 석굴은 Heritage.has_buddha_statue = true라서 '불상이 있는 곳'을 찾을 때 함께 센다.
 - 종목(Heritage.designation) 값: 국보, 보물, 사적, 시도유형문화유산, 문화유산자료, 시도기념물, 국가민속문화유산, 천연기념물 등. 종목은 노드가 아니라 속성이다.
 - 인물(Person.name)은 대표 이름 하나로 통일했다. 태종무열왕·김춘추 → 무열왕, 흥무대왕·유신 → 김유신, 회재·문원공 → 이언적, 문무대왕 → 문무왕, 원광법사 → 원광. 질문에 다른 이름이 나오면 대표 이름으로 바꿔 찾는다.
 - 유산 → 인물 관계 7종: BURIES(무덤 주인), HONORS(기리거나 제사 지냄: role 기념·추모·제향·탄생지 등), BUILT_BY(지음: role 창건·창건 발원·완공·건립 등), WRITTEN_BY(그 인물이 쓴 글·문서), RELIC_OF(유품), LIVED_IN(살던 곳), MENTIONS_PERSON(설명문에 나오기만 함, role 언급).
 - '○○과 관련된 유산'은 7종을 모두 센다. '지은', '묻힌', '기리는'처럼 관계를 콕 집어 물으면 그 관계만 쓴다.
 - 관계의 evidence는 설명문 원문 문장이다. 근거를 물으면 evidence를 함께 돌려준다.
-- 사건(Event.name): 임진왜란, 정유재란, 병자호란, 일제강점기, 삼국통일. 정유재란은 임진왜란의 일부다((정유재란)-[:PART_OF]->(임진왜란)).
-- 유산 → 사건 관계는 역할로 구분한다: 피해(불타거나 무너짐), 중건(피해 뒤 다시 지음, year는 중건 연도), 전투(싸움이 벌어진 곳), 공훈. 피해와 중건이 둘 다 있으면 관계가 두 개다.
+- 사건(Event.name) 8개: 임진왜란, 정유재란, 병자호란, 일제강점기, 삼국통일, 이차돈 순교, 몽골 침입, 한국전쟁. 정유재란은 임진왜란의 일부다((정유재란)-[:SUB_EVENT_OF]->(임진왜란)). PART_OF는 기관(Org)끼리만 쓴다.
+- 유산 → 사건 관계는 역할로 구분한다: 피해(불타거나 무너짐), 중건(피해 뒤 다시 지음, year는 중건 연도), 전투(싸움이 벌어진 곳), 공훈, 기록(시점·배경으로만 나옴). 피해와 중건이 둘 다 있으면 관계가 두 개다. 중건이 추정이면 estimated:true다.
 - 인물 → 사건은 PARTICIPATED_IN이고 role(공훈·전투·의병 등)과 result(순절·전사 등)가 있다.
 - 시대(Dynasty.name): 신라, 통일신라, 고려, 조선, 근대, 원삼국. 한 유산이 두 시대에 걸치면 FROM_PERIOD가 두 개이므로, 시대별로 셀 때는 FROM_PERIOD {primary:true}만 쓴다(한 번만 셈). estimated:true는 원본에 '추정'이라고 적힌 것이다.
 - 세기(Century.n)는 정수다(8세기 → 8). 시대만 있고 세기를 모르는 유산은 IN_CENTURY가 없다.
 - 소유(OWNED_BY)와 관리(MANAGED_BY)는 따로다. 기관 이름에서 '대한불교조계종'은 뗐다(→ 불국사). 석굴암·불국사박물관은 (Org)-[:PART_OF]->(불국사)로 이어져 있으니 '불국사가 소유·관리'는 PART_OF*0..까지 따라간다.
-- 사찰(Temple)은 기관(Org)과 다른 노드다. '○○사지'는 '○○사'로 통일했다. 지금 있는 절은 BELONGS_TO, 원래 있던 절은 ORIGINALLY_AT.
+- 사찰(Temple)은 기관(Org)과 다른 노드다. '○○사지'는 '○○사'로 통일했다. 지금 있는 절은 BELONGS_TO, 원래 있던 절은 ORIGINALLY_AT. Temple.temple_status는 현존·절터·미상이다.
+- 출토지는 (Heritage)-[:FOUND_AT]->(Site)이고, Site는 Temple과 다른 노드다.
 - 거리는 point.distance(a.location, b.location)이고 단위는 m다. 좌표가 없는 유산(63건)은 location이 없으니 IS NOT NULL로 거른다.
-- 무덤 주인에 다른 견해가 있는 유산은 HAS_DISPUTE → Dispute이고, kind는 의문·대안 견해·연대 불일치 중 하나다.
+- 무덤 주인에 다른 견해가 있는 유산은 HAS_DISPUTE → Dispute이고, Dispute.kind는 의문·대안 견해·연대 불일치·사서 기록 차이 중 하나다. 유산마다 다른 근거(evidence)·대안 견해(alternative)·이유(reason)는 HAS_DISPUTE 관계 속성에 있다.
 """
 
 
