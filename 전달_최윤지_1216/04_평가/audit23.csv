@@ -1,0 +1,206 @@
+﻿name,relation,target,label,present
+경주 월암종택,LIVED_IN,김호,must,True
+경주 월암종택,PARTICIPATED_IN,김호|임진왜란,must,True
+이언적 수고본 일괄,WRITTEN_BY,이언적,must,True
+경주 불국사 대웅전,DAMAGED_IN,임진왜란,must,True
+경주 불국사 대웅전,REBUILT_AFTER,임진왜란,must,True
+경주 불국사 대웅전,BUILT_BY,김대성,must_not,False
+경주 경덕왕릉,BURIES,경덕왕,must,True
+경주 경덕왕릉,HAS_DISPUTE,무덤 주인,must,True
+경주 원성왕릉,BURIES,원성왕,must,True
+경주 원성왕릉,HAS_DISPUTE,무덤 주인,must_not,False
+경주읍성,RELATED_TO_EVENT,임진왜란,must,True
+경주읍성,DAMAGED_IN,임진왜란,must_not,False
+경주읍성,PARTICIPATED_IN,이장손|임진왜란,must_not,False
+경주 신문왕릉,BURIES,신문왕,must,True
+경주 신문왕릉,HAS_DISPUTE,무덤 주인,must,True
+경주 희강왕릉,BURIES,희강왕,must,True
+경주 희강왕릉,HAS_DISPUTE,무덤 주인,must_not,False
+경주 양동마을 낙선당 고택,BUILT_BY,손중로,must_not,False
+경주 양동마을 수운정,BUILT_BY,손엽,must,True
+경주 양동마을 수운정,PARTICIPATED_IN,이성계|임진왜란,must_not,False
+육의당,BUILT_BY,최계종,must,True
+육의당,PARTICIPATED_IN,최계종|임진왜란,must,True
+육의당,PARTICIPATED_IN,최봉천|임진왜란,must,True
+육의당,PARTICIPATED_IN,최진립|임진왜란,must,True
+전홍유후설총묘,BURIES,설총,must,True
+경주사마소,DAMAGED_IN,임진왜란,must,True
+경주사마소,REBUILT_AFTER,임진왜란,must,True
+경주사마소,WRITTEN_BY,홍양한,must,True
+삼괴정,HONORS,이방린,must,True
+삼괴정,PARTICIPATED_IN,이방린|임진왜란,must,True
+삼괴정,HONORS,유린,must,True
+삼괴정,HONORS,광린,must,True
+삼괴정,PARTICIPATED_IN,박의장|임진왜란,must,True
+삼괴정,PARTICIPATED_IN,권응수|임진왜란,must,True
+삼괴정,BUILT_BY,이방린,must_not,False
+삼괴정,LIVED_IN,이방린,must_not,False
+경주 두산서당,HONORS,김석견,must,True
+경주 두산서당,PARTICIPATED_IN,김석견|임진왜란,must,True
+경주 두산서당,BUILT_BY,김석견,must_not,False
+경주 두산서당,DAMAGED_IN,임진왜란,must_not,False
+경주 두산서당,REBUILT_AFTER,임진왜란,must_not,False
+용산서원,HONORS,최진립,must,True
+용산서원,BUILT_BY,이형상,must,True
+용산서원,PARTICIPATED_IN,최진립|임진왜란,must,True
+용산서원,PARTICIPATED_IN,최진립|정유재란,must,True
+용산서원,PARTICIPATED_IN,최진립|병자호란,must,True
+용산서원,WRITTEN_BY,이익,must,True
+용산서원,WRITTEN_BY,이서,allowed,True
+용산서원,PARTICIPATED_IN,최계종|임진왜란,must,True
+용산서원,PARTICIPATED_IN,권율|정유재란,must,True
+용산서원,BUILT_BY,최진립,must_not,False
+용산서원,BUILT_BY,최계종,must_not,False
+용산서원,WRITTEN_BY,최진립,must_not,False
+숭혜전,HONORS,경순왕,must,True
+숭혜전,HONORS,미추왕,must,True
+숭혜전,HONORS,문무왕,must,True
+숭혜전,DAMAGED_IN,임진왜란,must,True
+숭혜전,REBUILT_AFTER,임진왜란,allowed,True
+숭혜전,BUILT_BY,고종,must_not,False
+숭혜전,BURIES,경순왕,must_not,False
+경주향교 대성전,DAMAGED_IN,임진왜란,must,True
+경주향교 대성전,REBUILT_AFTER,임진왜란,must,True
+경주향교 대성전,BUILT_BY,이시발,must,True
+경주향교 대성전,BUILT_BY,윤성,must_not,False
+경주향교 대성전,BUILT_BY,이안눌,must_not,False
+경주향교 대성전,PARTICIPATED_IN,이시발|임진왜란,must_not,False
+경주향교 대성전,BUILT_BY,최응현,allowed,False
+경주 불국사 다보탑,BUILT_BY,김대성,must_not,False
+경주 불국사 다보탑,MENTIONS_PERSON,김대성,allowed,True
+경주 불국사 다보탑,MENTIONS_PERSON,경덕왕,allowed,False
+경주 불국사 다보탑,DAMAGED_IN,임진왜란,must_not,False
+경주 옥산서원,HONORS,이언적,must,True
+경주 옥산서원,BUILT_BY,이제민,must,True
+경주 옥산서원,MENTIONS_PERSON,이황,allowed,True
+경주 옥산서원,MENTIONS_PERSON,김부식,allowed,True
+경주 옥산서원,WRITTEN_BY,김부식,must_not,False
+경주 옥산서원,WRITTEN_BY,이언적,must_not,False
+경주 옥산서원,BUILT_BY,경순왕,must_not,False
+경주 효소왕릉,BURIES,효소왕,must,True
+경주 효소왕릉,HAS_DISPUTE,무덤 주인,must,True
+경주 효소왕릉,BURIES,신문왕,must_not,False
+경주 헌안왕릉,BURIES,헌안왕,must,True
+경주 헌안왕릉,HAS_DISPUTE,무덤 주인,must_not,False
+경주 헌안왕릉,BURIES,신무왕,must_not,False
+경주 헌안왕릉,MENTIONS_PERSON,신무왕,allowed,True
+경주 헌안왕릉,MENTIONS_PERSON,김의정,must_not,False
+경주 황남동 금제 드리개,BURIES,미추왕,must_not,False
+경주 황남동 금제 드리개,MENTIONS_PERSON,미추왕,must_not,False
+육의당,LIVED_IN,최계종,must,True
+육의당,MENTIONS_PERSON,광해군,allowed,False
+육의당,BUILT_BY,광해군,must_not,False
+삼괴정,MENTIONS_PERSON,순조,allowed,False
+삼괴정,BUILT_BY,순조,must_not,False
+삼괴정,RELATED_TO_EVENT,임진왜란,allowed,False
+삼괴정,PARTICIPATED_IN,동생|임진왜란,must_not,False
+삼괴정,HONORS,동생,must_not,False
+용산서원,RELATED_TO_EVENT,임진왜란,allowed,False
+용산서원,RELATED_TO_EVENT,정유재란,allowed,False
+용산서원,RELATED_TO_EVENT,병자호란,allowed,False
+용산서원,MENTIONS_PERSON,숙종,allowed,False
+용산서원,MENTIONS_PERSON,고종,allowed,False
+용산서원,MENTIONS_PERSON,영조,allowed,False
+경주향교 대성전,MENTIONS_PERSON,성종,allowed,False
+경주향교 대성전,MENTIONS_PERSON,선조,allowed,False
+경주향교 대성전,MENTIONS_PERSON,광해군,allowed,False
+경주향교 대성전,MENTIONS_PERSON,효종,allowed,False
+경주향교 대성전,MENTIONS_PERSON,현종,allowed,False
+경주향교 대성전,MENTIONS_PERSON,민주면,allowed,True
+경주향교 대성전,MENTIONS_PERSON,최응현,allowed,True
+경주향교 대성전,MENTIONS_PERSON,이시발,allowed,False
+경주향교 대성전,MENTIONS_PERSON,윤성,allowed,True
+경주향교 대성전,MENTIONS_PERSON,이안눌,allowed,True
+경주향교 대성전,BUILT_BY,민주면,must_not,False
+경주향교 대성전,BUILT_BY,성종,must_not,False
+경주향교 대성전,BUILT_BY,선조,must_not,False
+경주향교 대성전,BUILT_BY,광해군,must_not,False
+경주향교 대성전,BUILT_BY,효종,must_not,False
+경주향교 대성전,BUILT_BY,현종,must_not,False
+경주향교 대성전,DAMAGED_IN,병자호란,must_not,False
+이언적 수고본 일괄,MENTIONS_PERSON,중종,allowed,False
+이언적 수고본 일괄,MENTIONS_PERSON,명종,allowed,False
+이언적 수고본 일괄,MENTIONS_PERSON,김안로,allowed,True
+이언적 수고본 일괄,MENTIONS_PERSON,주희,allowed,False
+이언적 수고본 일괄,MENTIONS_PERSON,노수신,allowed,True
+이언적 수고본 일괄,WRITTEN_BY,노수신,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,김대성,allowed,True
+경주 불국사 대웅전,MENTIONS_PERSON,경덕왕,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,혜공왕,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,세종,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,성종,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,명종,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,선조,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,효종,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,숙종,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,영조,allowed,False
+경주 불국사 대웅전,MENTIONS_PERSON,박정희,allowed,False
+경주 불국사 대웅전,BUILT_BY,박정희,must_not,False
+경주 불국사 대웅전,BUILT_BY,영조,must_not,False
+경주 불국사 대웅전,BUILT_BY,효종,must_not,False
+경주 불국사 대웅전,BUILT_BY,세종,must_not,False
+경주 불국사 대웅전,BUILT_BY,숙종,must_not,False
+경주 경덕왕릉,MENTIONS_PERSON,성덕왕,allowed,True
+경주 경덕왕릉,MENTIONS_PERSON,헌영,must_not,False
+경주 원성왕릉,MENTIONS_PERSON,내물왕,allowed,True
+경주 원성왕릉,MENTIONS_PERSON,경신,must_not,False
+경주읍성,MENTIONS_PERSON,우왕,allowed,False
+경주읍성,MENTIONS_PERSON,이장손,allowed,True
+경주읍성,MENTIONS_PERSON,세종,allowed,False
+경주읍성,MENTIONS_PERSON,선조,allowed,False
+경주읍성,MENTIONS_PERSON,영조,allowed,False
+경주읍성,MENTIONS_PERSON,고종,allowed,False
+경주읍성,MENTIONS_PERSON,문종,allowed,False
+경주읍성,MENTIONS_PERSON,성덕왕,must_not,False
+경주읍성,BUILT_BY,우왕,must_not,False
+경주 옥산서원,MENTIONS_PERSON,선조,allowed,False
+경주 옥산서원,MENTIONS_PERSON,헌종,allowed,False
+경주 옥산서원,MENTIONS_PERSON,대원군,allowed,False
+경주 옥산서원,MENTIONS_PERSON,주희,must_not,False
+경주 신문왕릉,MENTIONS_PERSON,문무왕,allowed,True
+경주 신문왕릉,BURIES,문무왕,must_not,False
+경주 효소왕릉,MENTIONS_PERSON,신문왕,allowed,False
+경주 월암종택,MENTIONS_PERSON,선조,allowed,False
+경주 월암종택,BUILT_BY,김호,must_not,False
+경주 양동마을 낙선당 고택,MENTIONS_PERSON,손중로,allowed,False
+경주 양동마을 낙선당 고택,MENTIONS_PERSON,중종,allowed,False
+경주 양동마을 낙선당 고택,LIVED_IN,손중로,must_not,False
+경주 양동마을 낙선당 고택,MENTIONS_PERSON,손동만,must_not,False
+경주 양동마을 수운정,MENTIONS_PERSON,손중돈,allowed,True
+경주 양동마을 수운정,MENTIONS_PERSON,이성계,allowed,False
+경주 양동마을 수운정,MENTIONS_PERSON,선조,allowed,False
+경주 양동마을 수운정,RELIC_OF,이성계,must_not,False
+경주 양동마을 수운정,BUILT_BY,손중돈,must_not,False
+전홍유후설총묘,MENTIONS_PERSON,원효,allowed,True
+전홍유후설총묘,MENTIONS_PERSON,요석공주,allowed,True
+전홍유후설총묘,MENTIONS_PERSON,무열왕,allowed,False
+전홍유후설총묘,MENTIONS_PERSON,강수,allowed,True
+전홍유후설총묘,MENTIONS_PERSON,최치원,allowed,True
+전홍유후설총묘,MENTIONS_PERSON,진평왕,allowed,False
+전홍유후설총묘,MENTIONS_PERSON,선덕여왕,allowed,False
+전홍유후설총묘,MENTIONS_PERSON,신문왕,allowed,False
+전홍유후설총묘,MENTIONS_PERSON,경덕왕,allowed,False
+전홍유후설총묘,BURIES,진평왕,must_not,False
+경주사마소,MENTIONS_PERSON,연산군,allowed,False
+경주사마소,MENTIONS_PERSON,선조,allowed,False
+경주사마소,MENTIONS_PERSON,영조,allowed,False
+경주사마소,MENTIONS_PERSON,순조,allowed,False
+경주사마소,MENTIONS_PERSON,최기영,allowed,True
+경주사마소,BUILT_BY,최기영,allowed,False
+경주사마소,BUILT_BY,영조,must_not,False
+경주사마소,WRITTEN_BY,영조,must_not,False
+숭혜전,MENTIONS_PERSON,선조,allowed,False
+숭혜전,MENTIONS_PERSON,인조,allowed,False
+숭혜전,MENTIONS_PERSON,경종,allowed,False
+숭혜전,MENTIONS_PERSON,정조,allowed,False
+숭혜전,MENTIONS_PERSON,고종,allowed,False
+숭혜전,MENTIONS_PERSON,고종황제,allowed,False
+숭혜전,BUILT_BY,고종황제,must_not,False
+숭혜전,BUILT_BY,인조,must_not,False
+경주 두산서당,MENTIONS_PERSON,정조,allowed,False
+경주 두산서당,MENTIONS_PERSON,고종,allowed,False
+경주 두산서당,MENTIONS_PERSON,선조,allowed,False
+경주 두산서당,RELATED_TO_EVENT,임진왜란,allowed,False
+경주 두산서당,RELATED_TO_EVENT,경주성수복,must_not,False
+삼괴정,PARTICIPATED_IN,이방린|경주성회복,must_not,False
+삼괴정,RELATED_TO_EVENT,영천성永川城전투,must_not,False

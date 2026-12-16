@@ -1,0 +1,309 @@
+{
+  "version": "v3.1-2026-12-16(P3.1 · STEP07-F)",
+  "nodes_kept": [
+    "Heritage",
+    "Category",
+    "Period",
+    "Century",
+    "Org",
+    "Temple",
+    "Person",
+    "Event",
+    "Dispute"
+  ],
+  "person_key": "person_id = 'mp:' + 대표이름 (수업 그래프 person_key 제약 공유, 준서 v1.1과 같음)",
+  "relations": {
+    "BURIES": {
+      "group": "person",
+      "from": "Heritage",
+      "to": "Person",
+      "roles": [
+        "무덤 주인",
+        "무덤 부속"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "certainty",
+        "source"
+      ],
+      "create": "유산이 그 인물의 무덤(능·묘·총)이거나 무덤에 딸린 석물임을 설명문이 말함",
+      "exclude": "사당·제단(→HONORS), 무덤 주인이 아니라 무덤을 만든 사람, 다른 무덤의 주인"
+    },
+    "LIVED_IN": {
+      "group": "person",
+      "from": "Heritage",
+      "to": "Person",
+      "roles": [
+        "거주",
+        "집터"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "source"
+      ],
+      "create": "그 인물이 이 집·터에 살았거나 은거했다고 설명문이 말함(주어가 앞 문장에 있으면 이름 문장부터 근거로 씀)",
+      "exclude": "잠시 머묾·피난, 태어난 곳(→NEEDS_REVIEW)"
+    },
+    "BUILT_BY": {
+      "group": "person",
+      "from": "Heritage",
+      "to": "Person",
+      "roles": [
+        "창건",
+        "건립",
+        "중건",
+        "조성"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "source"
+      ],
+      "create": "이 유산 자체를 그 인물이 세우거나(창건·건립) 다시 짓거나(중건) 직접 만들게 한 주체로 적힘(조성: 불상·종·탑 등의 제작·조성 주체). 2026-12-16 팀장 승인",
+      "exclude": "문장의 주어가 다른 유산인 경우, 왕의 재위 시기만 적은 경우(→MENTIONS_PERSON 재위 시기), 발원자·시주자·후원자·화주·관리자(만든 주체로 적히지 않으면 →NEEDS_REVIEW), 종택·종가·가문·후손의 집이라는 말만 있는 경우(→건립 근거 아님)"
+    },
+    "HONORS": {
+      "group": "person",
+      "from": "Heritage",
+      "to": "Person",
+      "roles": [
+        "추모",
+        "기념",
+        "제향"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "source"
+      ],
+      "create": "사당·서원·비·정려 등이 그 인물을 기리거나 제사 지낸다고 설명문이 말함",
+      "exclude": "초상화(그린 대상, →NEEDS_REVIEW), 무덤(→BURIES)"
+    },
+    "WRITTEN_BY": {
+      "group": "person",
+      "from": "Heritage",
+      "to": "Person",
+      "roles": [
+        "저술",
+        "글씨",
+        "편찬"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "source"
+      ],
+      "create": "책·문서·글씨·현판·비문을 그 인물이 쓰거나 지었다고 설명문이 말함",
+      "exclude": "책의 소장자(→RELIC_OF 또는 NEEDS_REVIEW)"
+    },
+    "RELIC_OF": {
+      "group": "person",
+      "from": "Heritage",
+      "to": "Person",
+      "roles": [
+        "유품",
+        "소장품"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "source"
+      ],
+      "create": "그 인물이 쓰던 물건·남긴 물건·소장품이라고 설명문이 말함",
+      "exclude": "부처의 사리 등 신앙 대상(→NEEDS_REVIEW)"
+    },
+    "MENTIONS_PERSON": {
+      "group": "person",
+      "from": "Heritage",
+      "to": "Person",
+      "roles": [
+        "재위 시기",
+        "언급"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "source"
+      ],
+      "create": "인물이 이 유산의 설명에 실제로 등장하지만 위 6개 관계는 아님(예: '○○왕 때')",
+      "exclude": "7개 관계 중 하나에 해당하는데 판단이 어려운 경우(→NEEDS_REVIEW), 다른 유산·건물·무덤·종·유물 이름 속에만 나오는 인물(그 이름 밖에서 인물을 서술하면 뽑음)"
+    },
+    "PARTICIPATED_IN": {
+      "group": "person_event",
+      "from": "Person",
+      "to": "Event",
+      "roles": [
+        "의병",
+        "관군",
+        "전투",
+        "순절",
+        "공훈"
+      ],
+      "results": [
+        "순절",
+        "전사",
+        "순국",
+        "생존",
+        "미상"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "via_heritage_id",
+        "source"
+      ],
+      "create": "그 인물이 참여 동사(의병·싸움·전사·순절·공을 세움 등)의 주어로 사건에 참여했다고 말함. 'A는 B·C와 함께(B 등과 함께) ~했다'의 B·C도 함께 참여한 사람이므로 각각 뽑음. 주어(인물 이름)가 앞 문장에 있고 뒤 문장에서 주어가 생략되었으면, 이름이 나오는 문장부터 사건 문장까지 이어지는 원문 구간을 근거로 씀",
+      "exclude": "같은 문장·같은 설명문에 함께 나오기만 하고 함께 참여했다는 말이 없음, 사건 뒤 건물을 다시 지은 사람, 사건 때 물건을 옮기거나 만든 사람"
+    },
+    "DAMAGED_IN": {
+      "group": "event",
+      "from": "Heritage",
+      "to": "Event",
+      "roles": [
+        "피해"
+      ],
+      "required": [
+        "evidence",
+        "certainty",
+        "source"
+      ],
+      "create": "사건 때 이 유산이 불타거나 부서지거나 훼손되는 등 물리적 피해가 설명문에 명시됨",
+      "exclude": "점령·함락·탈환만 적힌 경우(→RELATED_TO_EVENT 전투), 다른 유산의 피해"
+    },
+    "REBUILT_AFTER": {
+      "group": "event",
+      "from": "Heritage",
+      "to": "Event",
+      "roles": [
+        "중건"
+      ],
+      "required": [
+        "evidence",
+        "certainty",
+        "source"
+      ],
+      "create": "사건으로 이 유산이 피해를 입었다는 사실과, 그 피해 뒤 다시 지었다는 사실이 이어지는 원문 구간에 함께 있음(연도는 year)",
+      "exclude": "사건 피해 언급 없이 시기만 뒤인 중건·보수(단순 시간 선후), 사건과 무관한 보수"
+    },
+    "RELATED_TO_EVENT": {
+      "group": "event",
+      "from": "Heritage",
+      "to": "Event",
+      "roles": [
+        "전투",
+        "기록",
+        "공훈"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "source"
+      ],
+      "create": "이 유산 자체가 전투 현장(점령·함락·탈환 포함)이거나, 이 유산이 사건을 기록하거나, 이 유산이 사건의 공훈 인물을 기림",
+      "exclude": "사건 이름만 연도 표시로 나옴, 인물이 사건에 참여한 사실만 있음(→PARTICIPATED_IN), 인물이 참가한 다른 장소의 전투"
+    },
+    "HAS_DISPUTE": {
+      "group": "dispute",
+      "from": "Heritage",
+      "to": "Dispute",
+      "roles": [
+        "의문",
+        "대안 견해",
+        "연대 불일치",
+        "사서 기록 차이"
+      ],
+      "required": [
+        "evidence",
+        "role",
+        "attribution",
+        "source"
+      ],
+      "create": "무덤 주인이 기록된 인물이 아닐 수 있다는 의문·다른 견해·연대 불일치를 설명문이 말하거나, 그 왕의 장례·장지(피장자 또는 유해를 묻은 곳)에 대해 사서들의 기록이 서로 다르다고 설명문이 말함(사서 기록 차이)",
+      "exclude": "주인을 모른다는 말만 있음, 의심 없는 '추정된다', 근거 없이 지목된 내력만 있음, 석물·조각에 대한 주장, 장지와 무관한 사서 간 차이"
+    }
+  },
+  "review_relation": "NEEDS_REVIEW",
+  "certainty": [
+    "확정",
+    "전함",
+    "추정",
+    ""
+  ],
+  "dispute_attribution": [
+    "전승",
+    "추정",
+    "확정"
+  ],
+  "event_aliases": {
+    "임진왜란": [
+      "임진왜란",
+      "임진란",
+      "임란"
+    ],
+    "병자호란": [
+      "병자호란",
+      "병자란"
+    ],
+    "정유재란": [
+      "정유재란"
+    ]
+  },
+  "participation_cue": "의병|창의|순국|순절|전사|싸우|싸웠|싸워|공을 세|공을 세운|전공|참전|출전|격퇴|막아|막았|활약|종군|토벌|전투에|군사를 일으|목숨을",
+  "dispute_strong_cue": "견해|주장|의문|받아들이기 어렵|명확하지 않|확실치 않|확실하지 않|차이가 있|차이를 보|형식은 아니|볼 수는 없|전하고 있지만|아니라는|맞지 않",
+  "common_output_columns": [
+    "heritage_id",
+    "heritage_name",
+    "person_name",
+    "mention",
+    "relation",
+    "role",
+    "evidence",
+    "source"
+  ],
+  "patron_cue": "발원|시주|후원|화주|관리하|관리를|보관|소장|지시로|지시에|명으로|명을 받",
+  "role_synonyms": {
+    "BUILT_BY": {
+      "중창": "중건",
+      "재건": "중건",
+      "창립": "창건"
+    },
+    "REBUILT_AFTER": {
+      "중창": "중건",
+      "재건": "중건",
+      "다시 지음": "중건"
+    }
+  },
+  "default_role": {
+    "DAMAGED_IN": "피해",
+    "REBUILT_AFTER": "중건",
+    "MENTIONS_PERSON": "언급"
+  },
+  "physical_damage_cue": "불타|불에|소실|타 버|타버|없어지|없어진|파괴|부서|무너|훼손|손상|헐|병화|피해를 입",
+  "capture_cue": "빼앗|함락|점령|탈환|되찾|다시 찾|차지",
+  "rebuild_cue": "중건|중창|다시 지|다시 세|재건|복원|새로 지|고쳐 지|중수",
+  "participation_role_cue": [
+    [
+      "순절",
+      "순절"
+    ],
+    [
+      "의병|창의",
+      "의병"
+    ],
+    [
+      "관군",
+      "관군"
+    ],
+    [
+      "싸우|싸움|싸워|전투|참가|참전|출전",
+      "전투"
+    ],
+    [
+      "공",
+      "공훈"
+    ]
+  ],
+  "result_cue": "순절|전사|순국"
+}
