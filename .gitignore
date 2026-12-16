@@ -1,0 +1,6 @@
+.env
+.venv*/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+메시지_*.md
