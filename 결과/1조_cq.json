@@ -1,0 +1,152 @@
+{
+ "team": "1조",
+ "tag": "cq",
+ "schema": "노드(라벨 · 프로퍼티 · 값 예)\n- (:Category) {path 예: 유적건조물 | 유적건조물/종교신앙 | 유적건조물/종교신앙/불교, level 예: 1 | 2 | 3, name 예: 유적건조물 | 종교신앙 | 불교}\n- (:Century) {n 예: 8 | 7 | 5, name 예: 8세기 | 7세기 | 5세기}\n- (:Dispute) {key 예: 13-37-0000230000000-ba5f71f9 | 13-37-0000240000000-a9679e4a | 13-37-0001770000000-358e43cf, topic 예: 무덤 주인, kind 예: 의문 | 대안 견해 | 연대 불일치}\n- (:Dynasty) {name 예: 통일신라 | 신라 | 조선}\n- (:Event) {name 예: 임진왜란 | 정유재란 | 병자호란}\n- (:Heritage) {id 예: 12-37-0006230000000 | 12-37-0006250000000 | 12-37-0006260000000, rawPeriod 예: 신라시대(5∼6세기) | 신라시대(6∼7세기) | 통일신라시대, address 예: 경북 경주시 일정로 186, 국립경주박물관, 서울 용산 | 경북 경주시 일정로 186, 국립경주박물관 (인왕동,국 | 경북 경주시 일정로 186, 서울 용산구 서빙고로 13, quantity 예: 1식(31점/팔찌 11점, 반지 20점) | 1식(3점) | 1개, buddhist 예: False | True, name 예: 황남대총 북분 금팔찌 및 금반지 | 황남대총 북분 은제 관식 | 황남대총 북분 금제 고배, nameHanja 예: 皇南大塚 北墳 金製 釧 및 金製 指環 | 皇南大塚 北墳 銀製 冠飾 | 皇南大塚 北墳 金製 高杯, designation 예: 보물 | 사적 | 천연기념물, designatedAt 예: 1978-12-07 | 1980-06-11 | 1985-01-08, content 예: 경주시 황남동 미추왕릉 지구에 있는 신라 무덤인 황남대 | 황남대총 북분 은제 관식(皇南大塚北墳 銀製冠飾)은 조익 | 황남대총 북분 금제 고배(皇南大塚北墳 金製高杯)는 경주, location 예: WGS84Point(126.980350241652, 3 | WGS84Point(129.227912382125, 3 | WGS84Point(129.239561682412, 3, material 예: 석조 | 소조 | 금동, owner_org_type 예: 개인, owner_ownership_type 예: 민간, stupa_form 예: 삼층석탑 | 탑신석 | 오층석탑, pose 예: 좌상 | 입상 | 반가상, technique 예: 마애 | 선각, deity 예: 비로자나 | 아미타 | 미륵, relocated_year 예: 1794, has_buddha_statue 예: True}\n- (:Org) {org_type 예: 행정기관 | 박물관·전시관 | 사찰, ownership_type 예: 지자체 | 국가 | 민간, name 예: 경주시 | 국가 | 국립경주박물관}\n- (:Person) {person_id 예: mp:이첨 | mp:정도전 | mp:정총, name 예: 이첨 | 정도전 | 정총, personType 예: 왕 | 장군·무신 | 승려, aliases 예: ['태종무열왕', '태종 무열왕', '김춘추'] | [] | ['미추이사금'], honorific 예: 태종무열대왕 | 문무대왕 | 흥무대왕, ho 예: 회재 | 잠와 | 우재, posthumous 예: 대성화쟁국사 | 문원공 | 정무공, founder 예: 박씨 | 석씨 | 경주 김씨}\n- (:Site) {name 예: 천마총 | 황남대총 | 금관총, group 예: 황남동 고분 | 미추왕릉 지구 | 노서동 고분}\n- (:Temple) {temple_status 예: 절터 | 미상 | 현존, name 예: 감산사 | 감은사 | 고선사}\n관계\n- (:Heritage)-[:IN_CATEGORY]->(:Category)  357개\n- (:Heritage)-[:MANAGED_BY {joint}]->(:Org)  286개\n- (:Heritage)-[:OWNED_BY {joint}]->(:Org)  282개\n- (:Heritage)-[:FROM_PERIOD {basis, estimated, external, precision, primary, raw, source, span, yearFrom, yearTo, year_type}]->(:Dynasty)  250개\n- (:Heritage)-[:MENTIONS_PERSON {evidence, mention, role, source}]->(:Person)  214개\n- (:Category)-[:SUB_OF]->(:Category)  158개\n- (:Heritage)-[:IN_CENTURY]->(:Century)  150개\n- (:Heritage)-[:BELONGS_TO]->(:Temple)  103개\n- (:Heritage)-[:RELATED_TO_EVENT {certainty, estimated, evidence, fact, result, role, source, year}]->(:Event)  46개\n- (:Heritage)-[:BUILT_BY {evidence, mention, role, source}]->(:Person)  42개\n- (:Heritage)-[:HONORS {evidence, mention, role, source}]->(:Person)  42개\n- (:Heritage)-[:BURIES {evidence, mention, role, source}]->(:Person)  40개\n- (:Heritage)-[:FOUND_AT {basis, detail, evidence, mention, review, source}]->(:Site)  32개\n- (:Heritage)-[:WRITTEN_BY {evidence, mention, role, source}]->(:Person)  31개\n- (:Heritage)-[:HAS_DISPUTE {alternative, evidence, evidence_source_id, reason, source}]->(:Dispute)  17개\n- (:Person)-[:PARTICIPATED_IN {certainty, evidence, heritage_id, merit, result, role, source}]->(:Event)  17개\n- (:Heritage)-[:LIVED_IN {evidence, mention, role, source}]->(:Person)  16개\n- (:Heritage)-[:ORIGINALLY_AT]->(:Temple)  7개\n- (:Org)-[:PART_OF]->(:Org)  5개\n- (:Heritage)-[:RELIC_OF {evidence, mention, role, source}]->(:Person)  1개\n- (:Event)-[:SUB_EVENT_OF]->(:Event)  1개",
+ "stats": {
+  "노드": 918,
+  "관계": 2097,
+  "라벨별": {
+   "Heritage": 358,
+   "Person": 225,
+   "Category": 163,
+   "Temple": 58,
+   "Org": 52,
+   "Century": 17,
+   "Dispute": 16,
+   "Site": 15,
+   "Event": 8,
+   "Dynasty": 6
+  },
+  "관계 타입별": {
+   "IN_CATEGORY": 357,
+   "MANAGED_BY": 286,
+   "OWNED_BY": 282,
+   "FROM_PERIOD": 250,
+   "MENTIONS_PERSON": 214,
+   "SUB_OF": 158,
+   "IN_CENTURY": 150,
+   "BELONGS_TO": 103,
+   "RELATED_TO_EVENT": 46,
+   "BUILT_BY": 42,
+   "HONORS": 42,
+   "BURIES": 40,
+   "FOUND_AT": 32,
+   "WRITTEN_BY": 31,
+   "HAS_DISPUTE": 17,
+   "PARTICIPATED_IN": 17,
+   "LIVED_IN": 16,
+   "ORIGINALLY_AT": 7,
+   "PART_OF": 5,
+   "RELIC_OF": 1,
+   "SUB_EVENT_OF": 1
+  }
+ },
+ "schema_notes": "- 유산 이름(Heritage.name)은 원본 명칭 그대로라 '경주 첨성대'처럼 앞에 '경주 '가 붙은 것이 많다. 이름으로 찾을 때는 CONTAINS를 쓴다.\n- 불교 유산은 Heritage.buddhist = true로 표시돼 있다(분류 칸만으로 고르지 않는다). 석굴 안에 본존불이 있는 석굴암 석굴은 Heritage.has_buddha_statue = true라서 '불상이 있는 곳'을 찾을 때 함께 센다.\n- 종목(Heritage.designation) 값: 국보, 보물, 사적, 시도유형문화유산, 문화유산자료, 시도기념물, 국가민속문화유산, 천연기념물 등. 종목은 노드가 아니라 속성이다.\n- 인물(Person.name)은 대표 이름 하나로 통일했다. 태종무열왕·김춘추 → 무열왕, 흥무대왕·유신 → 김유신, 회재·문원공 → 이언적, 문무대왕 → 문무왕, 원광법사 → 원광. 질문에 다른 이름이 나오면 대표 이름으로 바꿔 찾는다.\n- 유산 → 인물 관계 7종: BURIES(무덤 주인), HONORS(기리거나 제사 지냄: role 기념·추모·제향·탄생지 등), BUILT_BY(지음: role 창건·창건 발원·완공·건립 등), WRITTEN_BY(그 인물이 쓴 글·문서), RELIC_OF(유품), LIVED_IN(살던 곳), MENTIONS_PERSON(설명문에 나오기만 함, role 언급).\n- '○○과 관련된 유산'은 7종을 모두 센다. '지은', '묻힌', '기리는'처럼 관계를 콕 집어 물으면 그 관계만 쓴다.\n- 관계의 evidence는 설명문 원문 문장이다. 근거를 물으면 evidence를 함께 돌려준다.\n- 사건(Event.name) 8개: 임진왜란, 정유재란, 병자호란, 일제강점기, 삼국통일, 이차돈 순교, 몽골 침입, 한국전쟁. 정유재란은 임진왜란의 일부다((정유재란)-[:SUB_EVENT_OF]->(임진왜란)). PART_OF는 기관(Org)끼리만 쓴다.\n- 유산 → 사건 관계는 역할로 구분한다: 피해(불타거나 무너짐), 중건(피해 뒤 다시 지음, year는 중건 연도), 전투(싸움이 벌어진 곳), 공훈, 기록(시점·배경으로만 나옴). 피해와 중건이 둘 다 있으면 관계가 두 개다. 중건이 추정이면 estimated:true다.\n- 인물 → 사건은 PARTICIPATED_IN이고 role(공훈·전투·의병 등)과 result(순절·전사 등)가 있다.\n- 시대(Dynasty.name): 신라, 통일신라, 고려, 조선, 근대, 원삼국. 한 유산이 두 시대에 걸치면 FROM_PERIOD가 두 개이므로, 시대별로 셀 때는 FROM_PERIOD {primary:true}만 쓴다(한 번만 셈). estimated:true는 원본에 '추정'이라고 적힌 것이다.\n- 세기(Century.n)는 정수다(8세기 → 8). 시대만 있고 세기를 모르는 유산은 IN_CENTURY가 없다.\n- 소유(OWNED_BY)와 관리(MANAGED_BY)는 따로다. 기관 이름에서 '대한불교조계종'은 뗐다(→ 불국사). 석굴암·불국사박물관은 (Org)-[:PART_OF]->(불국사)로 이어져 있으니 '불국사가 소유·관리'는 PART_OF*0..까지 따라간다.\n- 사찰(Temple)은 기관(Org)과 다른 노드다. '○○사지'는 '○○사'로 통일했다. 지금 있는 절은 BELONGS_TO, 원래 있던 절은 ORIGINALLY_AT. Temple.temple_status는 현존·절터·미상이다.\n- 출토지는 (Heritage)-[:FOUND_AT]->(Site)이고, Site는 Temple과 다른 노드다.\n- 거리는 point.distance(a.location, b.location)이고 단위는 m다. 좌표가 없는 유산(63건)은 location이 없으니 IS NOT NULL로 거른다.\n- 무덤 주인에 다른 견해가 있는 유산은 HAS_DISPUTE → Dispute이고, Dispute.kind는 의문·대안 견해·연대 불일치·사서 기록 차이 중 하나다. 유산마다 다른 근거(evidence)·대안 견해(alternative)·이유(reason)는 HAS_DISPUTE 관계 속성에 있다.",
+ "examples": [
+  [
+   "최치원을 제향하거나 기리는 유산은 어디인가?",
+   "MATCH (h:MP:Heritage)-[r:HONORS]->(p:MP:Person {name: '최치원'}) RETURN h.name AS 유산, r.role AS 역할, r.evidence AS 근거 LIMIT 50"
+  ],
+  [
+   "고려 시대에 만들어진 탑은 무엇인가?",
+   "MATCH (h:MP:Heritage)-[f:FROM_PERIOD]->(:MP:Dynasty {name: '고려'}) MATCH (h)-[:IN_CATEGORY]->(:MP:Category {name: '탑'}) RETURN h.name AS 유산, f.raw AS 원본_시대, f.primary AS 주_시대 LIMIT 50"
+  ],
+  [
+   "연결된 유산이 가장 많은 인물 5명은 누구인가?",
+   "MATCH (h:MP:Heritage)-[r]->(p:MP:Person) RETURN p.name AS 인물, count(DISTINCT h) AS 유산_수, collect(DISTINCT type(r)) AS 관계 ORDER BY 유산_수 DESC LIMIT 5"
+  ]
+ ],
+ "expand_cypher": "MATCH (h:MP:Heritage) WHERE h.id IN $ids\nOPTIONAL MATCH (h)-[r]->(n:MP)\nWITH h, collect(DISTINCT type(r) + coalesce('(' + r.role + ')', '') + ' → '\n                + coalesce(n.name, n.topic + ':' + n.kind, n.key, '')) AS one\nOPTIONAL MATCH (h)-[:BURIES|HONORS|BUILT_BY|WRITTEN_BY|RELIC_OF|LIVED_IN|MENTIONS_PERSON]->(p:MP:Person)\n               <-[r2]-(h2:MP:Heritage)\nWHERE h2 <> h\nWITH h, one, collect(DISTINCT '인물 ' + p.name + ' — ' + h2.name + ' ' + type(r2)\n                     + coalesce('(' + r2.role + ')', '')) AS two\nOPTIONAL MATCH (h)-->(e:MP:Event)<-[r3:PARTICIPATED_IN]-(p3:MP:Person)\nWITH h, one, two, collect(DISTINCT '사건 ' + e.name + ' — 참여 ' + p3.name\n                          + coalesce('(' + r3.result + ')', '')) AS three\nRETURN h.id AS id, h.name AS heritage,\n       ['종목: ' + coalesce(h.designation, '')] + one[..15] + two[..10] + three[..5] AS links",
+ "results": [
+  {
+   "id": "Q01",
+   "qtype": "역량",
+   "expect": "사건 → 유산 → 인물",
+   "question": "병자호란과 관련된 인물은 누구이고, 그 인물과 관련된 다른 유산은 무엇인가?",
+   "answer": "병자호란과 관련된 인물은 **최진립**과 **손종로**입니다.\n\n- **최진립**과 관련된 다른 유산: 최진립전적및유품, 육의당, 충의당, 경주 최진립 정려비, 경주 최진립 신도비, 용산서원\n- **손종로**와 관련된 다른 유산: 경주단고사강당, 손종로정충비각",
+   "cypher": "MATCH (p:MP:Person)-[r:PARTICIPATED_IN]->(:MP:Event {name: '병자호란'}) MATCH (h:MP:Heritage)-[rel]->(p) WHERE type(rel) IN ['BURIES', 'HONORS', 'BUILT_BY', 'WRITTEN_BY', 'RELIC_OF', 'LIVED_IN', 'MENTIONS_PERSON'] RETURN DISTINCT p.name AS 인물, h.name AS 다른_유산, type(rel) AS 관계 LIMIT 50",
+   "cypher_rows": 8,
+   "cypher_error": "",
+   "tries": 1,
+   "chunks": [
+    "31-37-0002610000000-C01",
+    "21-37-0002800000000-C01",
+    "23-37-0001150000000-C01",
+    "31-37-0000040000000-C01"
+   ],
+   "우리 판정": ""
+  },
+  {
+   "id": "Q02",
+   "qtype": "역량",
+   "expect": "사건 → 유산 → 시대",
+   "question": "임진왜란 때 피해를 입고 다시 지어진 유산은?",
+   "answer": "임진왜란 때 피해를 입고 중건된 유산은 다음 8곳입니다.\n\n- 경주향교\n- 서악서원\n- 백률사대웅전\n- 경주향교 대성전\n- 숭혜전\n- 경주사마소\n- 경주 불국사 대웅전\n- 숭덕전",
+   "cypher": "MATCH (h:MP:Heritage)-[r:RELATED_TO_EVENT]->(:MP:Event {name: '임진왜란'}) WHERE r.role IN ['피해', '중건'] WITH h, collect(DISTINCT r.role) AS 역할 WHERE '피해' IN 역할 AND '중건' IN 역할 RETURN h.name AS 유산, 역할 LIMIT 50",
+   "cypher_rows": 8,
+   "cypher_error": "",
+   "tries": 1,
+   "chunks": [
+    "13-37-0005020000000-C01",
+    "12-37-0001860000000-C02",
+    "12-37-0000610000000-C02",
+    "13-37-0003110000000-C01"
+   ],
+   "우리 판정": ""
+  },
+  {
+   "id": "Q03",
+   "qtype": "역량",
+   "expect": "이설 → 왕릉 → 시대",
+   "question": "무덤 주인에 대해 다른 견해나 의문이 있다고 설명된 신라 왕릉은 몇 건이고, 신라와 통일신라로 나누면 각각 몇 건인가?",
+   "answer": "총 11건입니다. 시대별로는 신라 6건, 통일신라 5건입니다.",
+   "cypher": "MATCH (h:MP:Heritage)-[:HAS_DISPUTE]->(d:MP:Dispute)\nWHERE d.topic CONTAINS '무덤 주인' AND d.kind IN ['대안 견해', '의문']\nMATCH (h)-[f:FROM_PERIOD {primary: true}]->(dy:MP:Dynasty)\nWHERE dy.name IN ['신라', '통일신라']\nRETURN dy.name AS 시대, count(DISTINCT h) AS 유산_수 LIMIT 50",
+   "cypher_rows": 2,
+   "cypher_error": "",
+   "tries": 1,
+   "chunks": [
+    "13-37-0002190000000-C01",
+    "13-37-0002190000000-C02",
+    "13-37-0000230000000-C02",
+    "13-37-0001720000000-C01"
+   ],
+   "우리 판정": ""
+  },
+  {
+   "id": "Q04",
+   "qtype": "역량",
+   "expect": "유산 → 세기·관리기관 → 유산",
+   "question": "성덕대왕신종과 같은 8세기에 만들어졌고 같은 기관이 관리하는 유산은 무엇인가?",
+   "answer": "성덕대왕신종과 같은 8세기에 만들어졌고 같은 기관인 국립경주박물관이 관리하는 유산은 다음 세 가지입니다.\n\n- 도기 연유인화문 항아리 일괄\n- 경주 백률사 금동약사여래입상\n- 경주 월지 금동초심지가위",
+   "cypher": "MATCH (a:MP:Heritage {name: '성덕대왕신종'})-[:IN_CENTURY]->(c:MP:Century {n: 8}), (a)-[:MANAGED_BY]->(o:MP:Org)<-[:MANAGED_BY]-(h:MP:Heritage)-[:IN_CENTURY]->(c) WHERE h <> a RETURN DISTINCT h.name AS 유산, o.name AS 관리기관 LIMIT 50",
+   "cypher_rows": 3,
+   "cypher_error": "",
+   "tries": 1,
+   "chunks": [
+    "11-37-0000290000000-C01",
+    "21-37-0000960000000-C01",
+    "11-37-0000290000000-C02",
+    "13-37-0000280000000-C01"
+   ],
+   "우리 판정": ""
+  },
+  {
+   "id": "Q05",
+   "qtype": "역량",
+   "expect": "탑 → 사찰·절터 ← 불상",
+   "question": "탑과 불상이 함께 남아 있는 사찰이나 절터는 어디이고, 그곳에는 각각 무엇이 있는가?",
+   "answer": "탑과 불상이 함께 남아 있는 사찰·절터는 다음과 같습니다.\n\n- **감산사(절터)**: 감산사지삼층석탑과 감산사석조비로자나불좌상\n- **기림사(현존)**: 기림사삼층석탑과 경주 기림사 소조비로자나삼불좌상\n- **불국사(현존)**: 경주 불국사 다보탑·경주 불국사 사리탑·경주 불국사 삼층석탑과 경주 불국사 금동아미타여래좌상·경주 불국사 금동비로자나불좌상\n- **용장사(절터)**: 경주 남산 용장사곡 삼층석탑과 경주 남산 용장사곡 석조여래좌상·경주 남산 용장사지 마애여래좌상",
+   "cypher": "MATCH (h:MP:Heritage)-[:IN_CATEGORY]->(:MP:Category {name: '탑'}), (b:MP:Heritage {buddhist: true})-[:IN_CATEGORY]->(:MP:Category {name: '불상'}), (h)-[:BELONGS_TO|ORIGINALLY_AT]->(t:MP:Temple)<-[:BELONGS_TO|ORIGINALLY_AT]-(b) RETURN t.name AS 사찰_절터, t.temple_status AS 상태, collect(DISTINCT h.name) AS 탑, collect(DISTINCT b.name) AS 불상 LIMIT 50",
+   "cypher_rows": 4,
+   "cypher_error": "",
+   "tries": 1,
+   "chunks": [
+    "13-37-0000070000000-C02",
+    "13-37-0000450000000-C01",
+    "13-37-0000460000000-C01",
+    "12-37-0002010000000-C01"
+   ],
+   "우리 판정": ""
+  }
+ ]
+}
