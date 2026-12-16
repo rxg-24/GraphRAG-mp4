@@ -12,6 +12,8 @@
   - 21명 밖 인물: 윤지님 통합 결과(원문 대조 검토 끝난 것)를 그대로 쓴다.
   - 21명 중 윤지님이 원문 대조로 고친 판단을 쓰기로 한 쌍은 최종_윤지채택.csv에 적는다
     (칸: heritage_id, person_name). 그 쌍은 윤지님 통합 결과의 행을 쓴다. 예) 천관사지–김유신 BUILT_BY
+  - 관계를 언급으로 낮추기로 한 쌍은 최종_언급으로.csv에 적는다 (칸: heritage_id, person_name, 이유).
+    예) 종덕재정당–조계룡: 묘소 보호용 재사라 무덤 자체가 아님 (STEP09-B 판단 채택)
   - role 이름은 시트 ③ 표에 맞춘다(아래 fix_role). 바꾼 행은 모두 로그에 남긴다.
 """
 import csv
@@ -29,6 +31,7 @@ SHRINE_NAME = re.compile(r"(서원|서당|사당|부조묘|사우|사\(祠\))") 
 STELE_NAME = re.compile(r"비(각|부)?$|비\s|정려|묘비|신도비")            # 비석 → 기념
 CHECK_ROLES = {("BURIES", "무덤 부속")}                                  # ③ 표에 없는 조합 → 확인 요청
 ADOPT_FILE = "최종_윤지채택.csv"   # 21명 중 윤지님 통합 결과를 쓸 쌍 (없으면 건너뜀)
+MENTION_FILE = "최종_언급으로.csv"  # MENTIONS_PERSON(언급)으로 낮출 쌍 (없으면 건너뜀)
 
 
 def read(path):
@@ -81,8 +84,18 @@ def main(json_path, merged_path, yunji_path):
         r["evidence"] = ev
         rest.append(r)
 
-    # 3. role 맞추기 + 확인 필요 표시
+    # 3. 언급으로 낮출 쌍 → MENTIONS_PERSON 언급
     final = part21 + rest
+    if os.path.exists(MENTION_FILE):
+        lower = {(x["heritage_id"].strip(), x["person_name"].strip()): x["이유"] for x in read(MENTION_FILE)}
+        for r in final:
+            why = lower.get((r["heritage_id"], r["person_name"]))
+            if why and r["relation"] != "MENTIONS_PERSON":
+                log.append({**r, "바꾼 것": f"{r['relation']} {r['role']} → MENTIONS_PERSON 언급",
+                            "이유": f"{MENTION_FILE}: {why}"})
+                r["relation"], r["role"] = "MENTIONS_PERSON", "언급"
+
+    # 4. role 맞추기 + 확인 필요 표시
     for r in final:
         new, why = fix_role(r)
         if new:
@@ -102,7 +115,7 @@ def main(json_path, merged_path, yunji_path):
         w.writeheader()
         w.writerows(log)
 
-    # 4. 확인 출력
+    # 5. 확인 출력
     from collections import Counter
     pairs = Counter((r["heritage_id"], r["person_name"]) for r in final)
     bad = [r for r in final
