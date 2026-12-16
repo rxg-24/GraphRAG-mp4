@@ -10,10 +10,13 @@
 어떻게 합치나 (12/16 팀 합의안)
   - 별칭표 21명: 병합 스크립트 결과(rule 기준 + 병합_넣을쌍.csv)를 쓴다. 정답셋과 같은 기준이라서.
   - 21명 밖 인물: 윤지님 통합 결과(원문 대조 검토 끝난 것)를 그대로 쓴다.
+  - 21명 중 윤지님이 원문 대조로 고친 판단을 쓰기로 한 쌍은 최종_윤지채택.csv에 적는다
+    (칸: heritage_id, person_name). 그 쌍은 윤지님 통합 결과의 행을 쓴다. 예) 천관사지–김유신 BUILT_BY
   - role 이름은 시트 ③ 표에 맞춘다(아래 fix_role). 바꾼 행은 모두 로그에 남긴다.
 """
 import csv
 import json
+import os
 import re
 import sys
 
@@ -25,6 +28,7 @@ sys.stdout.reconfigure(errors="replace")
 SHRINE_NAME = re.compile(r"(서원|서당|사당|부조묘|사우|사\(祠\))")   # 위패를 모시는 곳 → 제향
 STELE_NAME = re.compile(r"비(각|부)?$|비\s|정려|묘비|신도비")            # 비석 → 기념
 CHECK_ROLES = {("BURIES", "무덤 부속")}                                  # ③ 표에 없는 조합 → 확인 요청
+ADOPT_FILE = "최종_윤지채택.csv"   # 21명 중 윤지님 통합 결과를 쓸 쌍 (없으면 건너뜀)
 
 
 def read(path):
@@ -48,15 +52,27 @@ def main(json_path, merged_path, yunji_path):
     alias = build_alias_map()
     log = []
 
-    # 1. 21명: 병합 결과에서
-    part21 = [dict(r) for r in read(merged_path) if r["person_name"] in PERSONS]
+    adopt = set()
+    if os.path.exists(ADOPT_FILE):
+        adopt = {(r["heritage_id"].strip(), r["person_name"].strip()) for r in read(ADOPT_FILE)}
 
-    # 2. 21명 밖: 윤지님 통합 결과에서 (별칭이 21명이면 1에서 이미 다룸)
+    # 1. 21명: 병합 결과에서 (윤지채택 쌍은 2에서 윤지님 행으로 채움)
+    part21 = [dict(r) for r in read(merged_path)
+              if r["person_name"] in PERSONS and (r["heritage_id"], r["person_name"]) not in adopt]
+
+    # 2. 21명 밖 + 윤지채택 쌍: 윤지님 통합 결과에서
     rest = []
     for r in read(yunji_path):
         r = dict(r)
         r["person_name"] = normalize_person(r["person_name"], alias)
+        key = (r["heritage_id"], r["person_name"])
         if r["person_name"] in PERSONS:
+            if key not in adopt:
+                continue
+            log.append({**r, "바꾼 것": "윤지님 판단 채택",
+                        "이유": f"{ADOPT_FILE}: 원문 대조로 고친 판단(규칙은 놓침)"})
+            r["source"] = "llm"          # 규칙은 놓쳤고 LLM + 윤지님 원문 대조로 정한 판단
+            part21.append(r)
             continue
         status, ev = check_evidence(r["evidence"], raw.get(r["heritage_id"], ""))
         if status == "FAIL":
