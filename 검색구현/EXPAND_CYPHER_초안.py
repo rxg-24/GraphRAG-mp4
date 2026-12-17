@@ -23,7 +23,7 @@
 #   - 참여: PARTICIPATED_IN {role, result} — (Person)->(Event) 방향 확인함.
 #   - 추가: 출토지(FOUND_AT → Site, detail), 옮긴 해(relocated_year).
 #
-# 팀 실행본(결과/1조_common.json의 expand_cypher)과 비교
+# 팀 실행본(결과/4조_common.json의 expand_cypher)과 비교
 #   팀 실행본: 한 다리 이웃을 '관계(role) → 이름'으로 15줄 + 같은 인물 유산 10줄 + 사건 참여 인물 5줄.
 #   이 초안이 더 주는 것: 시대의 연도·추정, 사건 연도·내용(fact), 이설의 다른 견해, 이름 속 정보, 같은 절의 다른 유산.
 #

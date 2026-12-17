@@ -15,7 +15,7 @@
 #   - 참여: PARTICIPATED_IN의 role은 자유 문장, result에 '공을 세움', '미상'도 있다. merit(공훈 여부) 추가.
 #   - 추가: 출토지 Site / FOUND_AT, 유산 relocated_year, 이설 무덤 이름(오릉·배동 삼릉) 주의.
 #
-# 팀 실행본(결과/1조_common.json의 schema_notes)과의 관계
+# 팀 실행본(결과/4조_common.json의 schema_notes)과의 관계
 #   팀 실행본이 이미 잘 덮는 것(분류 2단 묶기, 불상 정의, 대표 이름, 기관 PART_OF*0.., 거리 등)은 그대로 쓰고,
 #   아래 [팀 실행본에 더할 것] 표시 줄만 골라 붙여도 된다.
 
