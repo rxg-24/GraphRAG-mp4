@@ -47,10 +47,13 @@ SCHEMA_NOTES = """
 - 시대(Dynasty.name): 신라, 통일신라, 고려, 조선, 근대, 원삼국. 한 유산이 두 시대에 걸치면 FROM_PERIOD가 두 개이므로, 시대별로 셀 때는 FROM_PERIOD {primary:true}만 쓴다(한 번만 셈). estimated:true는 원본에 '추정'이라고 적힌 것이다. 2단 분류가 없는 유산도 있으므로 시대별 건수는 FROM_PERIOD만으로 세고, 유형별 건수는 따로 센다.
 - 세기(Century.n)는 정수다(8세기 → 8). 시대만 있고 세기를 모르는 유산은 IN_CENTURY가 없다. '○○와 같은 세기·시대의 다른 유산'을 찾을 때는 기준 유산과 답이 될 유산 양쪽 모두에 IN_CENTURY(또는 FROM_PERIOD) 조건을 건다.
 - 소유(OWNED_BY)와 관리(MANAGED_BY)는 따로다. 기관 이름에서 '대한불교조계종'은 뗐다(→ 불국사). 석굴암·불국사박물관은 (Org)-[:PART_OF]->(불국사)로 이어져 있으니 '불국사가 소유·관리'는 PART_OF*0..까지 따라간다.
+- 개인 소유는 Org 노드가 없다. 유산 속성 h.owner_org_type = '개인'(h.owner_ownership_type = '민간')으로만 있다(75건). 개인 소유를 물으면 OWNED_BY가 아니라 이 속성으로 센다.
 - 사찰(Temple)은 기관(Org)과 다른 노드다. '○○사지'는 '○○사'로 통일했다. 지금 있는 절은 BELONGS_TO, 원래 있던 절은 ORIGINALLY_AT. Temple.temple_status는 현존·절터·미상이다.
 - 출토지는 (Heritage)-[:FOUND_AT]->(Site)이고, Site는 Temple과 다른 노드다.
 - 거리는 point.distance(a.location, b.location)이고 단위는 m다. 좌표가 없는 유산(63건)은 location이 없으니 IS NOT NULL로 거른다.
 - 무덤 주인에 다른 견해가 있는 유산은 HAS_DISPUTE → Dispute이고, Dispute.kind는 의문·대안 견해·연대 불일치·사서 기록 차이 중 하나다. 네 가지 모두 '주인에 이설·의문이 있는 무덤'이므로, 이설이 있는 무덤 전체를 셀 때는 kind로 거르지 않는다. HAS_DISPUTE가 붙은 유산은 모두 왕실 무덤이고, 이름에 '왕릉'이 없는 것(○릉, 삼릉처럼)도 있으므로 이름으로 거르지 않는다. 유산마다 다른 근거(evidence)·대안 견해(alternative)·이유(reason)는 HAS_DISPUTE 관계 속성에 있다.
+- 인물 종류 p.personType(왕·승려·장군·무신·문신·학자·왕족·귀족)은 별칭표 21명에게만 있다. 종류로 거르면 나머지 인물은 빠지니, 답에 '대표 인물 21명 기준'이라고 밝힌다.
+- 재질 h.material(석조·금동·목조 등)과 자세 h.pose(좌상·입상·반가상)는 탑·불상 91건에만 있다. 그 밖의 유물 재질은 이름에 있으니 h.name CONTAINS '금동'도 함께 본다.
 """
 
 
