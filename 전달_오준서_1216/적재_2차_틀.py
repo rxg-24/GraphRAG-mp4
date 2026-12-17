@@ -157,7 +157,7 @@ def excavations():
 # heritage_id, heritage_name, person_name, mention(원문 표기), relation(BURIES 등), role, evidence, source
 # C04 김유신 8건(김태희 Gold Set)은 채점 전용이라 그래프에 넣지 않음 → 검증_cypher_v1.2.py가 비교에 씀
 # CSV 줄은 source(비면 'LLM 추출')를 관계 키로 넣음 — 같은 유산·인물·관계라도 출처가 다르면 따로 남음
-# 인물_유산.csv = 신예림 최종 적재본(12/16 d63c142, 386행: 8081966 기준 + 종덕재정당·원광부도 언급 2행 반영, 향단·분재기 유지). source = rule / llm / rule+llm
+# 인물_유산.csv = 신예림 최종 적재본(12/16 d63c142 386행: 8081966 기준 + 종덕재정당·원광부도 언급 2행 반영, 향단·분재기 유지 → 12/17 d90ee57 387행: 손종로정충비각–억부 HONORS 추가). source = rule / llm / rule+llm
 PERSON_CSVS = [BASE / "매핑" / "인물_유산.csv"]
 
 def person_links():
