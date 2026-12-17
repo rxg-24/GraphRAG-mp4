@@ -66,6 +66,9 @@ CHECKS = [  # (이름, Cypher, 기대값)
     ("전쟁 참여 전체 (⑨ 17 + STEP09-B 근거 유산 8)", "MATCH (:MP:Person)-[r:PARTICIPATED_IN]->(:MP:Event) RETURN count(r)", 25),
     ("전쟁 참여 인물–사건 쌍 (DISTINCT)", "MATCH (p:MP:Person)-[:PARTICIPATED_IN]->(e:MP:Event) RETURN count(DISTINCT [p.name, e.name])", 17),
     ("사건 result 채움 (공훈 17 + STEP09-B 피해 8·함락/탈환 2)", "MATCH (:MP:Heritage)-[r:RELATED_TO_EVENT {source:'사건 역할 탭'}]->(:MP:Event) WHERE r.result IS NOT NULL RETURN count(r)", 27),
+    ("유산–사건 옥석현 manual (시트에 없던 5개 사건)", "MATCH (:MP:Heritage)-[r:RELATED_TO_EVENT {source:'manual(옥석현)'}]->(:MP:Event) RETURN count(r)", 51),
+    ("유산이 안 이어진 사건 (5개 사건 채움 후)", "MATCH (e:MP:Event) WHERE NOT (:MP:Heritage)-[:RELATED_TO_EVENT]->(e) RETURN count(e)", 0),
+    ("유산–유산 (신예림 16행)", "MATCH (:MP:Heritage)-[r:NEAR|INCLUDES|STYLE_RELATED_TO|KEPT_AT]->(:MP:Heritage) RETURN count(r)", 16),
     ("Q01 병자호란 참여 인물 (최진립·손종로)", """MATCH (p:MP:Person)-[:PARTICIPATED_IN]->(:MP:Event {name:'병자호란'})
        WHERE p.name IN ['최진립', '손종로'] RETURN count(DISTINCT p)""", 2),
     ("Q01 병자호란 참여 인물 전체", "MATCH (p:MP:Person)-[:PARTICIPATED_IN]->(:MP:Event {name:'병자호란'}) RETURN count(DISTINCT p)", 3),

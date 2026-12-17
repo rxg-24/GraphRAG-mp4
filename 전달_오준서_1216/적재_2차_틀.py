@@ -170,9 +170,23 @@ def person_links():
                     "evidence": r["evidence"], "source": r["source"] or "LLM 추출", "ok": in_content(h, r["evidence"])})
     return out
 
+# ── 유산–유산 (신예림 9bc7567, 16행) — 8열 CSV: 매핑/유산_유산.csv ──
+# heritage_id_a, heritage_name_a, heritage_id_b, heritage_name_b, relation(NEAR·INCLUDES·STYLE_RELATED_TO·KEPT_AT), role, evidence, source
+# 방향 a→b, 근거는 a의 설명문에서 확인. 소속·출토지 후보는 BELONGS_TO·FOUND_AT으로 이미 있어 빠짐
+HH_RELS = ["NEAR", "INCLUDES", "STYLE_RELATED_TO", "KEPT_AT"]
+
+def heritage_links():
+    out = []
+    for r in csv.DictReader(open(BASE / "매핑" / "유산_유산.csv", encoding="utf-8-sig")):
+        a = HID[r["heritage_id_a"]]
+        out.append({"a": a["id"], "b": HID[r["heritage_id_b"]]["id"], "name": r["heritage_name_a"] + "→" + r["heritage_name_b"],
+                    "rel": r["relation"], "role": r["role"], "evidence": r["evidence"], "source": r["source"],
+                    "ok": r["relation"] in HH_RELS and in_content(a, r["evidence"])})
+    return out
+
 # ── 유산–사건 (옥석현 LLM 추출 결과) — 10열 CSV: 매핑/사건_LLM.csv ──
 # heritage_id, heritage_name, event, role, fact, year, certainty, result, evidence, source
-# 판정표 줄과 같은 RELATED_TO_EVENT에 source(비면 'LLM 추출')로 구분해 넣음. 사건 8개 밖 이름은 MATCH에서 걸러짐
+# 판정표 줄과 같은 RELATED_TO_EVENT에 source(비면 'LLM 추출')로 구분해 넣음. 12/17 옥석현 manual 51줄(수정본, 시기만 말하는 7줄 뺌)(시트에 없던 5개 사건). 사건 8개 밖 이름은 MATCH에서 걸러짐
 EVENT_CSV = BASE / "매핑" / "사건_LLM.csv"
 
 def event_llm_links():
@@ -209,6 +223,8 @@ if __name__ == "__main__":
     L = event_llm_links()
     print(f"유산–사건 LLM {len(L)}줄", Counter(l["source"] for l in L), Counter(l["role"] for l in L),
           "| 사건 목록 밖:", sorted({l["event"] for l in L} - set(EVENTS)), "| 근거 없음:", [(l["name"], l["event"]) for l in L if not l["ok"]])
+    HH = heritage_links()
+    print(f"유산–유산 {len(HH)}줄", Counter(h["rel"] for h in HH), "| 근거 없음·관계 밖:", [h["name"] for h in HH if not h["ok"]])
     X = excavations()
     print(f"출토지 {len(X)}줄 / 유산 {len({x['id'] for x in X})} / 출토지 {len({x['site'] for x in X})}곳",
           "| 검토 필요:", sum(x["review"] for x in X), "| 근거 없음:", [(x["name"], x["site"]) for x in X if not x["ok"]])
@@ -261,5 +277,10 @@ if __name__ == "__main__":
              MERGE (h)-[x:FOUND_AT {source: '출토지 정리 탭'}]->(s)
              SET x.detail = r.detail, x.mention = r.mention, x.evidence = r.evidence, x.basis = r.basis, x.review = r.review""",
           rows=[x for x in X if x["ok"]])
+        q(f"MATCH (:MP:Heritage)-[x:{'|'.join(HH_RELS)}]->(:MP:Heritage) DELETE x")
+        for rel in HH_RELS:
+            q(f"""UNWIND $rows AS r MATCH (a:MP:Heritage {{id: r.a}}), (b:MP:Heritage {{id: r.b}})
+                  MERGE (a)-[x:{rel} {{source: r.source}}]->(b) SET x.role = r.role, x.evidence = r.evidence""",
+              rows=[h for h in HH if h["rel"] == rel and h["ok"]])
         print("적재 완료")
         driver.close()
