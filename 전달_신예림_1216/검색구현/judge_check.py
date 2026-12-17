@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-제출 실행 결과(결과/1조_common.json, 1조_cq.json)를 기준 답과 대조해 판정 초안을 낸다.
+제출 실행 결과(결과/4조_common.json, 4조_cq.json)를 기준 답과 대조해 판정 초안을 낸다.
 실행 (노트북 폴더에서):  python 전달_신예림_1216\검색구현\judge_check.py
 → 문항마다 [맞음/일부/틀림] 제안과 이유를 출력하고, 노트북 6-2 칸에 붙일 JUDGE를 만든다.
 ※ 자동 대조는 '답 문장에 기준 이름·숫자가 있나'만 본다. 최종 판정은 답을 읽고 사람이 정한다.
@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(errors="replace")
+
+TEAM = "4조"   # 노트북 TEAM과 같게 (12/17 1조 → 4조, main 2f643fc)
 
 # 문항별 기준: 꼭 있어야 할 말(must), 있으면 안 되는 말(must_not)
 CHECK = {
@@ -54,7 +56,7 @@ def judge(item):
 def main():
     judged = {}
     for tag in ["common", "cq"]:
-        path = Path("결과") / f"1조_{tag}.json"
+        path = Path("결과") / f"{TEAM}_{tag}.json"
         if not path.exists():
             print("없음:", path)
             continue
