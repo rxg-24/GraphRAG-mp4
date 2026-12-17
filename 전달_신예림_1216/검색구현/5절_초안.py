@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 스타터 노트북 5-2, 5-3 칸에 붙여 넣을 초안 (12/16 신예림)
-# ※ 12/16 130710d판 10문항: 6 맞음 · 4 일부(C05·Q01·Q03·Q05) → 원인 4가지를 보충 설명에 일반 규칙으로 반영. 다시 돌려 확인 필요.
+# ※ 실행 기록: 130710d 6/10 → 262669a 9/10(Q03만 일부: '왕릉'으로 이름을 걸러 2건 빠짐) → 이설 줄에 '이름으로 거르지 않는다' 추가. 다시 돌려 확인 필요.
 # ※ 관계·속성 이름은 준서님이 알려 준 스키마 기준입니다. print(graph_schema()) 결과와 다르면 그쪽에 맞춥니다.
 
 
@@ -50,7 +50,7 @@ SCHEMA_NOTES = """
 - 사찰(Temple)은 기관(Org)과 다른 노드다. '○○사지'는 '○○사'로 통일했다. 지금 있는 절은 BELONGS_TO, 원래 있던 절은 ORIGINALLY_AT. Temple.temple_status는 현존·절터·미상이다.
 - 출토지는 (Heritage)-[:FOUND_AT]->(Site)이고, Site는 Temple과 다른 노드다.
 - 거리는 point.distance(a.location, b.location)이고 단위는 m다. 좌표가 없는 유산(63건)은 location이 없으니 IS NOT NULL로 거른다.
-- 무덤 주인에 다른 견해가 있는 유산은 HAS_DISPUTE → Dispute이고, Dispute.kind는 의문·대안 견해·연대 불일치·사서 기록 차이 중 하나다. 네 가지 모두 '주인에 이설·의문이 있는 무덤'이므로, 이설이 있는 무덤 전체를 셀 때는 kind로 거르지 않는다. 유산마다 다른 근거(evidence)·대안 견해(alternative)·이유(reason)는 HAS_DISPUTE 관계 속성에 있다.
+- 무덤 주인에 다른 견해가 있는 유산은 HAS_DISPUTE → Dispute이고, Dispute.kind는 의문·대안 견해·연대 불일치·사서 기록 차이 중 하나다. 네 가지 모두 '주인에 이설·의문이 있는 무덤'이므로, 이설이 있는 무덤 전체를 셀 때는 kind로 거르지 않는다. HAS_DISPUTE가 붙은 유산은 모두 왕실 무덤이고, 이름에 '왕릉'이 없는 것(○릉, 삼릉처럼)도 있으므로 이름으로 거르지 않는다. 유산마다 다른 근거(evidence)·대안 견해(alternative)·이유(reason)는 HAS_DISPUTE 관계 속성에 있다.
 """
 
 
