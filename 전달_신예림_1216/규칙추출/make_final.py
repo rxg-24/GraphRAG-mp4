@@ -14,6 +14,8 @@
     (칸: heritage_id, person_name). 그 쌍은 윤지님 통합 결과의 행을 쓴다. 예) 천관사지–김유신 BUILT_BY
   - 관계를 언급으로 낮추기로 한 쌍은 최종_언급으로.csv에 적는다 (칸: heritage_id, person_name, 이유).
     예) 종덕재정당–조계룡: 묘소 보호용 재사라 무덤 자체가 아님 (STEP09-B 판단 채택)
+  - 두 결과 모두 놓친 관계는 최종_추가.csv에 적는다 (칸: 8칸 + 이유). 근거 문장을 원문과 대조한 뒤 넣는다.
+    예) 손종로정충비각–억부 HONORS: 비문이 손종로와 노비 억부의 충절을 함께 기림 (12/17 옥석현 확인)
   - role 이름은 시트 ③ 표에 맞춘다(아래 fix_role). 바꾼 행은 모두 로그에 남긴다.
 """
 import csv
@@ -32,6 +34,7 @@ STELE_NAME = re.compile(r"비(각|부)?$|비\s|정려|묘비|신도비")        
 CHECK_ROLES = {("BURIES", "무덤 부속")}                                  # ③ 표에 없는 조합 → 확인 요청
 ADOPT_FILE = "최종_윤지채택.csv"   # 21명 중 윤지님 통합 결과를 쓸 쌍 (없으면 건너뜀)
 MENTION_FILE = "최종_언급으로.csv"  # MENTIONS_PERSON(언급)으로 낮출 쌍 (없으면 건너뜀)
+ADD_FILE = "최종_추가.csv"         # 두 결과 모두 놓쳐서 직접 넣는 행 (없으면 건너뜀)
 
 
 def read(path):
@@ -84,8 +87,24 @@ def main(json_path, merged_path, yunji_path):
         r["evidence"] = ev
         rest.append(r)
 
-    # 3. 언급으로 낮출 쌍 → MENTIONS_PERSON 언급
     final = part21 + rest
+
+    # 2-1. 두 결과 모두 놓친 행 추가 (근거가 원문에 없으면 넣지 않음)
+    if os.path.exists(ADD_FILE):
+        have = {(r["heritage_id"], r["person_name"], r["relation"]) for r in final}
+        for x in read(ADD_FILE):
+            x = {k: v.strip() for k, v in x.items()}
+            status, ev = check_evidence(x["evidence"], raw.get(x["heritage_id"], ""))
+            if status == "FAIL":
+                log.append({**x, "바꾼 것": "넣지 않음", "이유": f"{ADD_FILE}: 근거 문장이 원문에 없음"})
+                continue
+            if (x["heritage_id"], x["person_name"], x["relation"]) in have:
+                continue                      # 이미 있으면 그대로 둠
+            x["evidence"] = ev
+            log.append({**x, "바꾼 것": "추가", "이유": f"{ADD_FILE}: {x['이유']}"})
+            final.append(x)
+
+    # 3. 언급으로 낮출 쌍 → MENTIONS_PERSON 언급
     if os.path.exists(MENTION_FILE):
         lower = {(x["heritage_id"].strip(), x["person_name"].strip()): x["이유"] for x in read(MENTION_FILE)}
         for r in final:
