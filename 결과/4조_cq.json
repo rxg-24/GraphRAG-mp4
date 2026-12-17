@@ -84,7 +84,7 @@
   {
    "id": "Q02",
    "qtype": "역량",
-   "expect": "사건 → 유산 → 시대",
+   "expect": "사건 → 유산 (같은 사건에 피해·중건 역할 둘 다) — 8건, 분황사 금동약사여래입상은 중건 추정이라 제외",
    "question": "임진왜란 때 피해를 입고 다시 지어진 유산은?",
    "answer": "임진왜란 때 피해를 입고 중건된 유산은 다음 8곳입니다.\n\n- 숭덕전\n- 경주 불국사 대웅전\n- 서악서원\n- 경주향교 대성전\n- 숭혜전\n- 백률사대웅전\n- 경주사마소\n- 경주향교",
    "cypher": "MATCH (h:MP:Heritage)-[r:RELATED_TO_EVENT]->(:MP:Event {name: '임진왜란'})\nWHERE r.role IN ['피해', '중건']\nWITH h, collect(DISTINCT r.role) AS 역할\nWHERE '피해' IN 역할 AND '중건' IN 역할\nRETURN h.name AS 유산, 역할 AS 사건_역할\nLIMIT 50",
