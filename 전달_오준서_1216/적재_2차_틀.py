@@ -2,7 +2,7 @@
 1차(적재_오준서_v1.2.py)를 먼저 돌린 뒤 실행. 수업 폴더(.env 있는 곳) 아래에서
   python 적재_2차_틀.py          → 검증만 (근거 문장이 설명문에 있는지, 건수) — 그래프는 안 바뀜
   python 적재_2차_틀.py --load   → MP 2차 노드(Person·Event·Dispute)만 지우고 다시 넣음 + 유산 속성(이름 속 정보·relocated_year)
-넣는 것: 이설 17(최윤지 탭, 근거는 M열 출처 유산 설명문에서 확인), 사건 46줄·사건 8개(옥석현 탭 팀 합의안, estimated 포함), 전쟁 참여 17쌍(옥석현 탭 ⑨ PARTICIPATED_IN),
+넣는 것: 이설 17(최윤지 탭, 근거는 M열 출처 유산 설명문에서 확인), 사건 46줄·사건 8개(옥석현 탭 팀 합의안, estimated 포함), 전쟁 참여 17쌍 25줄(옥석현 탭 ⑨ 17 + 최윤지 STEP09-B 다른 근거 유산 8, PARTICIPATED_IN),
         인물 21명(신예림 별칭표) + ⑨에만 나오는 인물,
         유산–인물(최윤지 추출 CSV 매핑/인물_유산.csv — 없으면 0건), 탑·불상 이름 속 정보 91(김태희)
 C04 김유신 8건은 채점용 정답표(전달받음/전달_김태희_1216/C04_김유신_GoldSet_8건.csv)라 그래프에 넣지 않음.
@@ -62,6 +62,15 @@ def event_links():
                         "year": int(r[4]) if r[4] else None, "fact": r[5], "certainty": r[6],
                         "result": r[8] or None, "evidence": r[9], "ok": in_content(h, r[9]),
                         "estimated": len(r) > 12 and r[12].strip().upper() in ("1", "1.0", "TRUE")})  # 'estimated (적재용)' 열
+    # result 보완: 최윤지 STEP09-B(피해·함락/탈환). 유산·사건·역할·연도·근거로 맞추고, 그래도 여럿이면(경주읍성 함락→탈환) 원문 순서대로 짝지음
+    seen = {}
+    for r in csv.DictReader(open(BASE / "매핑" / "STEP09B_사건_결과.csv", encoding="utf-8-sig")):
+        if r["result"]:
+            k = (r["heritage_id"], r["event"], r["role"], r["year"])
+            c = [e for e in out if (e["id"], e["event"], e["role"]) == k[:3] and (not k[3] or e["year"] == int(k[3]))
+                 and squash(e["evidence"]) in squash(r["evidence"])]
+            i = seen[k] = seen.get(k, -1) + 1
+            c[i]["result"] = c[i]["result"] or r["result"]
     return out
 
 # ── 전쟁 참여 (옥석현 탭 ⑨): '참여 확정'만 (p:Person)-[:PARTICIPATED_IN {role, result, merit, certainty, evidence, heritage_id}]->(e:Event)
@@ -75,7 +84,16 @@ def participations():
         if r[3] == "참여 확정":
             h = HNAME[r[10]]
             out.append({"person": r[1], "event": r[2], "role": r[4], "result": r[5], "merit": r[6] == "있음",
-                        "certainty": r[7], "evidence": r[8], "id": h["id"], "name": r[10], "ok": in_content(h, r[8])})
+                        "certainty": r[7], "evidence": r[8], "id": h["id"], "name": r[10], "ok": in_content(h, r[8]),
+                        "source": "사건 역할 탭 ⑨"})
+    # 같은 인물–사건의 다른 근거 유산(최윤지 STEP09-B 25행 중 ⑨에 없는 8행). 쌍은 17개 그대로, 관계 키에 heritage_id
+    have, merit = {(a["person"], a["event"], a["id"]) for a in out}, {(a["person"], a["event"]): a["merit"] for a in out}
+    for r in csv.DictReader(open(BASE / "매핑" / "STEP09B_인물_사건.csv", encoding="utf-8-sig")):
+        if (r["person_name"], r["event"], r["heritage_id"]) not in have:
+            h = HID[r["heritage_id"]]
+            out.append({"person": r["person_name"], "event": r["event"], "role": r["role"], "result": r["result"] or None,
+                        "merit": merit[(r["person_name"], r["event"])], "certainty": r["certainty"], "evidence": r["evidence"],
+                        "id": h["id"], "name": r["heritage_name"], "ok": in_content(h, r["evidence"]), "source": "STEP09-B"})
     return out
 
 # ── 인물 (신예림 탭 ① 별칭표): Person 노드만. 유산과 잇는 건 LLM 추출 ──
@@ -225,9 +243,9 @@ if __name__ == "__main__":
           rows=[l for l in L if l["ok"]])
         q("""UNWIND $rows AS r MATCH (e:MP:Event {name: r.event})
              MERGE (p:Person {person_id: 'mp:' + r.person}) SET p:MP, p.name = r.person
-             MERGE (p)-[x:PARTICIPATED_IN {source: '사건 역할 탭 ⑨'}]->(e)
+             MERGE (p)-[x:PARTICIPATED_IN {source: r.source, heritage_id: r.id}]->(e)
              SET x.role = r.role, x.result = r.result, x.merit = r.merit, x.certainty = r.certainty,
-                 x.evidence = r.evidence, x.heritage_id = r.id""", rows=[a for a in A if a["ok"]])
+                 x.evidence = r.evidence""", rows=[a for a in A if a["ok"]])
         q("""UNWIND keys($m) AS k MATCH (h:MP:Heritage {name: k}) SET h.relocated_year = $m[k]""", m=RELOCATED)
         for rel in sorted({k["rel"] for k in K}):
             q(f"""UNWIND $rows AS r MATCH (h:MP:Heritage {{id: r.id}})
